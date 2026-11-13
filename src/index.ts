@@ -23,15 +23,8 @@ export class PuppeteerExtraClient extends PuppeteerClient {
     }
 
     protected async initBrowser(): Promise<void> {
+        // the proxy is applied per request by PuppeteerClient.openPage()
         const puppeteerArguments: string[] = []
-
-        if (this.proxy) {
-            const currentProxy = typeof this.proxy === "function" ?
-                this.proxy() :
-                this.proxy
-
-            puppeteerArguments.push(`--proxy-server=${currentProxy}`)
-        }
 
         if (this.options.args && this.options.args.length > 0) {
             puppeteerArguments.push(...this.options.args)
